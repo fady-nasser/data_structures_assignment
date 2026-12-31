@@ -16,15 +16,29 @@ The objective is to master memory management, understand LIFO/FIFO principles, a
 data_structures_assignment/
 ├── Node.h                 # Common node structure for linked structures
 ├── LinkedList.h           # Singly Linked List interface
-├── LinkedList.cpp         # Singly Linked List implementation
+├── linkedlist.cpp         # Singly Linked List implementation
 ├── Stack.h                # Stack interfaces (Array & LinkedList)
 ├── Stack.cpp              # Stack implementations
-├── StackArr.cpp           # Stack Array implementation (legacy)
-├── StackLL.cpp            # Stack LinkedList implementation (legacy)
 ├── Queue.h                # Queue interfaces (Array & LinkedList)
 ├── Queue.cpp              # Queue implementations
 ├── main.cpp               # Driver program with test cases
+├── task.pdf               # Assignment brief
 └── README.md              # This file
+```
+
+## Architecture
+
+```mermaid
+classDiagram
+    class Node { int val; Node* next }
+    class LinkedList { head, tail, length }
+    class StackArray { dynamic array }
+    class StackLinkedList { top pointer }
+    class QueueArray { circular buffer }
+    class QueueLinkedList { front, rear pointers }
+    LinkedList o-- Node
+    StackLinkedList o-- Node
+    QueueLinkedList o-- Node
 ```
 
 ## File Descriptions
@@ -55,7 +69,7 @@ data_structures_assignment/
 
 ### Implementation Files (.cpp files)
 
-#### **LinkedList.cpp**
+#### **linkedlist.cpp**
 - Implements all singly linked list operations
 - Proper memory management with dynamic node allocation
 - `deleteValue(int val)`: Removes first occurrence of value
@@ -92,7 +106,7 @@ data_structures_assignment/
 
 ### Compile
 ```bash
-g++ main.cpp LinkedList.cpp Stack.cpp Queue.cpp -o dsa_test
+g++ main.cpp linkedlist.cpp Stack.cpp Queue.cpp -o dsa_test
 ```
 
 ### Run
@@ -100,7 +114,39 @@ g++ main.cpp LinkedList.cpp Stack.cpp Queue.cpp -o dsa_test
 ./dsa_test
 ```
 
-**Output**: Test results showing all data structure operations with values and state changes.
+**Output**: Test results showing all data structure operations with values and state changes. Actual output of the program:
+
+```text
+Linked List Tests
+List after inserts: 5 -> 10 -> 20
+List after delete value 20: 5 -> 10
+List after add 15 at index 1: 5 -> 15 -> 10
+Length: 3
+
+Stack Array Tests
+Top: 3
+Pop: 3
+After pop top: 2
+Push after pop, top: 4
+
+Stack Linked List Tests
+Top: 30
+Pop: 30
+New top: 20
+
+Queue Array Tests
+Front: 100
+Dequeue: 100
+Front after enqueue 400: 200
+Queue isFull: true
+Queue length: 3
+
+Queue Linked List Tests
+Front: 500
+Dequeue: 500
+New front: 600
+Queue length: 2
+```
 
 ## Data Structures Overview
 
@@ -239,14 +285,14 @@ Prevents array overflow by reusing dequeued space!
 - ✅ Linked Lists: `insertAtHead()`, `insertAtEnd()`, `deleteValue()`, `display()`
 - ✅ Stacks: Array-based and linked list-based with O(1) operations
 - ✅ Queues: Circular array and linked list implementations
-- ✅ Compiles with: `g++ main.cpp LinkedList.cpp Stack.cpp Queue.cpp -o dsa_test`
+- ✅ Compiles with: `g++ main.cpp linkedlist.cpp Stack.cpp Queue.cpp -o dsa_test`
 - ✅ Proper memory management and destructors
 - ✅ Private data members with public methods
 - ✅ Comments explaining logic (especially circular array wrapping)
 
 ## Testing
 
-Run `./dsa_test.exe` to execute comprehensive tests:
+Run `./dsa_test` (or `dsa_test.exe` on Windows) to execute comprehensive tests:
 - LinkedList insertion, deletion, display
 - StackArray push/pop with overflow
 - StackLinkedList push/pop
